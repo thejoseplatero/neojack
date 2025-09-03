@@ -1,36 +1,126 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Neojack
+
+A modern chat UI built with Next.js, TypeScript, and Tailwind CSS. This project provides a beautiful, responsive chat interface that can be easily integrated with any AI service.
+
+## Features
+
+- 🎨 Modern glass morphism design
+- 📱 Fully responsive
+- ⚡ Real-time typing indicators
+- 🎭 Smooth animations with Framer Motion
+- 🎯 TypeScript for type safety
+- �� Custom Tailwind CSS configuration
+- 🔧 Easy to customize and extend
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. Clone the repository:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone <your-repo-url>
+cd neojack
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependencies:
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Run the development server:
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+4. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── globals.css          # Global styles and Tailwind components
+│   ├── layout.tsx           # Root layout
+│   └── page.tsx             # Main chat page
+├── components/
+│   └── ui/
+│       ├── Button.tsx       # Reusable button component
+│       ├── Glass.tsx        # Glass morphism components
+│       ├── Input.tsx        # Input and textarea components
+│       ├── Logo.tsx         # Logo components
+│       └── EngineSelector.tsx # Feature selector
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Customization
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Adding AI Integration
 
-## Deploy on Vercel
+To integrate with your preferred AI service, modify the `handleSendMessage` function in `src/app/page.tsx`:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```typescript
+const handleSendMessage = async () => {
+  // ... existing code ...
+  
+  try {
+    // Replace this with your AI API call
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: userMessage })
+    });
+    
+    const data = await response.json();
+    // Handle the response...
+  } catch (error) {
+    // Handle errors...
+  }
+};
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Styling
+
+The project uses a custom Tailwind configuration with glass morphism effects. You can customize:
+
+- Colors in `tailwind.config.ts`
+- Glass effects in `src/app/globals.css`
+- Component styles in individual component files
+
+## Deployment
+
+### Vercel (Recommended)
+
+1. Push your code to GitHub
+2. Connect your repository to Vercel
+3. Deploy automatically
+
+### Other Platforms
+
+Build the project:
+```bash
+npm run build
+```
+
+The built files will be in the `.next` directory.
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+## Acknowledgments
+
+- Built with [Next.js](https://nextjs.org/)
+- Styled with [Tailwind CSS](https://tailwindcss.com/)
+- Animated with [Framer Motion](https://www.framer.com/motion/)
+- Icons from [Lucide React](https://lucide.dev/)
